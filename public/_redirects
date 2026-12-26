@@ -1,0 +1,9 @@
+/appointments https://calendly.com/amanda-sondernorth/30min 301
+/appointments/* https://calendly.com/amanda-sondernorth/30min 301
+/resources / 301
+/resources/* / 301
+/cart / 301
+/execution-bridge / 301
+/execution-bridge/* / 301
+/home / 301
+/about-us /about 301

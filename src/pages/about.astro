@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import headshot from '../assets/headshot.jpg';
+import tahoe from '../assets/tahoe.jpg';
+import boston from '../assets/boston.jpg';
+
+const stats = [
+  ['14 years', 'in financial services'],
+  ['Former SVP', 'Bank of America'],
+  ['3 awards', 'Brandon Hall and Stevie, 2023 and 2025'],
+  ['PMP', 'Project Management Professional'],
+];
+
+const timeline = [
+  ['2011 to 2013', 'Edward Jones', 'Financial Advisor', "Cold calls, door knocking, pitching, handling objections, trading and managing a book of business. It taught me what it takes to earn a client's trust, and how much the experience behind the scenes shapes it."],
+  ['2013 to 2019', 'Merrill Lynch', 'Senior Registered Client Associate', "I joined a wealth management team serving more than 400 ultra-high-net-worth clients. I like to call Client Associates the COO of the advisor relationship. We ran onboarding, servicing and everything in between, and I led our team's move off 25 years of paper and onto a digital platform."],
+  ['2019 to 2021', 'Bank of America', 'Program Design Consultant, The Academy for Wealth Management', 'A founding member of a new team built to help business leaders turn strategic initiatives into reality. It felt like a startup inside a very large company. I redesigned the national Client Associate role, and the program I designed for new Client Associates went on to win two Gold awards in 2023.'],
+  ['2021 to 2025', 'Bank of America', 'Senior Vice President, Program Design Manager', 'I built the launch process and governance board our programs ran on, and led a team of more than 20 through six major program launches. I brought AI role-play tools to associates and ran design thinking workshops that pushed executives to think bigger. In Global Commercial Banking, the role development program I built for Commercial Associates won a Brandon Hall Group Silver Award in 2025. The programs I helped build reached tens of thousands of employees.'],
+  ['2025 to now', 'Sonder North Co.', 'Founder', 'After my son was born, I decided to bet on myself. I left to bring this work to more companies and more people, on terms that fit the life I want for my family.'],
+];
+
+const values = [
+  ['Curiosity', 'Ask before assuming.', 'I come in to learn how things really run, not with the answers already decided.'],
+  ['Partnership', 'In it together.', 'Your goals become our goals, and I build alongside your team.'],
+  ['Intention', 'Nothing by accident.', 'Every process, owner and handoff is there on purpose.'],
+  ['Excellence', 'Our floor, not our ceiling.', 'The work should hold up long after launch day.'],
+];
+
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: { '@id': `${SITE.url}/#amanda` },
+};
+---
+<Base
+  title="About Amanda St. Laurent | Sonder North Co."
+  description="Amanda St. Laurent is the founder of Sonder North Co. and a former Senior Vice President at Bank of America with 14 years in financial services, a PMP, and three Brandon Hall and Stevie awards."
+  path="/about"
+  ogType="profile"
+  schema={[profileSchema]}
+>
+  <section class="wrap intro">
+    <div class="intro-copy">
+      <h1><span class="nw">Hi, I'm Amanda St. Laurent.</span></h1>
+      <p class="kicker">The calm in the middle of the build.</p>
+      <p class="lede">I've spent 14 years in financial services making the work behind the work run better. I've led change initiatives, rebuilt roles from the ground up, and launched national programs inside one of the biggest banks in the country. What I've learned is that strong teams rarely struggle because of talent or vision. They struggle because the systems around them never caught up.</p>
+      <p class="lede" style="color:var(--charcoal);font-weight:600">That's what I fix. Clarity first, then speed.</p>
+    </div>
+    <div class="intro-photo">
+      <Image src={headshot} alt="Amanda St. Laurent" widths={[400, 800]} sizes="(max-width: 820px) 90vw, 400px" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="bg-azure" aria-label="At a glance">
+    <div class="wrap glance">
+      {stats.map(([b, s]) => <div><p class="big">{b}</p><p class="small">{s}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <p class="eyebrow">The work</p>
+    <h2 class="h2" style="margin-bottom:40px">From the advisor's seat to the program manager's.</h2>
+    <ol class="timeline">
+      {timeline.map(([when, org, role, body]) => (
+        <li>
+          <div class="tl-head"><p class="when">{when}</p><h3>{org}</h3><p class="role">{role}</p></div>
+          <p class="tl-body">{body}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="along">Along the way: my PMP and a project management certificate from UC Berkeley Extension, plus five years co-chairing Bank of America's LEAD for Women chapter in Sacramento, where we grew membership 27% year over year.</p>
+  </section>
+
+  <section class="bg-cyan reveal">
+    <div class="wrap-narrow name">
+      <img src="/mark-gold.svg" alt="" width="44" height="44" />
+      <h2>What's in a name</h2>
+      <p><em>Sonder</em> is the realization that every person around you has a life as full and complicated as your own. <em>North</em> is direction, a steady point to steer by. Together they're how I work: I start by understanding the people doing the work, then help everyone move the same way.</p>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <p class="eyebrow">How I work</p>
+    <h2 class="h2" style="margin-bottom:40px">The values behind every engagement.</h2>
+    <div class="values">
+      {values.map(([t, k, b], i) => (
+        <div><span class="num-big" style="font-size:34px">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p class="k">{k}</p><p>{b}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap places reveal">
+    <div class="photos">
+      <figure><Image src={tahoe} alt="Lake Tahoe shoreline with pines and snow-capped mountains" widths={[560, 1080]} sizes="(max-width: 760px) 90vw, 560px" /><figcaption>Lake Tahoe</figcaption></figure>
+      <figure><Image src={boston} alt="Boston's Back Bay skyline across the Charles River" widths={[560, 1120]} sizes="(max-width: 760px) 90vw, 560px" /><figcaption>Boston</figcaption></figure>
+    </div>
+    <div class="beyond">
+      <h2>Beyond the work</h2>
+      <p class="lede">I'm based between Lake Tahoe and Boston. When I'm not working, you'll find me outside with my husband and our two kids, hiking, snowboarding and walking the lake shore. I built this business so I could do work I'm proud of and be fully present at home. That's the balance I protect, and it's why I take on fewer, deeper engagements.</p>
+    </div>
+  </section>
+
+  <section class="bg-sand reveal">
+    <div class="wrap-narrow cta-band">
+      <h2>Let's make your operations match your ambition.</h2>
+      <a class="btn" href={SITE.booking} data-book>Book a call</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 6vw, 80px); padding-top: clamp(56px, 8vw, 104px); }
+  .intro-copy { flex: 1.3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  h1 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(30px, 3vw, 43px); line-height: 1.12; }
+  .kicker { font-weight: 700; font-size: clamp(18px, 1.6vw, 21px); color: var(--terra); }
+  .intro-copy .lede { line-height: 1.7; }
+  .intro-photo { flex: 1 1 300px; max-width: 400px; min-width: 0; }
+  .intro-photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 140px 4px 4px 4px; }
+
+  .glance { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
+  .glance .big { font-weight: 800; letter-spacing: -0.02em; font-size: 34px; color: var(--gold-light); }
+  .glance .small { margin-top: 6px; font-size: 14px; color: var(--mist-2); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .timeline li { display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .tl-head { flex: 0 1 220px; min-width: 0; }
+  .when { font-size: 14px; font-weight: 700; color: var(--terra); }
+  .tl-head h3 { margin-top: 4px; font-size: 15px; font-weight: 600; }
+  .role { margin-top: 2px; font-size: 14px; color: var(--stone); line-height: 1.45; }
+  .tl-body { flex: 1 1 420px; min-width: 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+  .along { margin-top: 28px; font-size: 15px; line-height: 1.7; color: var(--stone); }
+
+  .name { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+  .name h2 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.25; }
+  .name p { font-size: 18px; line-height: 1.75; color: var(--mist); }
+  .name em { font-style: normal; font-weight: 800; color: var(--gold-light); }
+
+  .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .values > div { background: var(--sand); border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .values h3 { font-size: 18px; font-weight: 700; }
+  .values .k { font-size: 14px; font-weight: 600; color: var(--terra); }
+  .values p:not(.k) { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+  .places { padding-top: 0; }
+  .photos { display: flex; flex-wrap: wrap; gap: 20px; }
+  .photos figure { flex: 1 1 340px; min-width: 0; margin: 0; }
+  .photos :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+  .photos figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--stone); }
+  .beyond { max-width: 760px; margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .beyond h2 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.25; }
+  .beyond .lede { line-height: 1.7; }
+</style>

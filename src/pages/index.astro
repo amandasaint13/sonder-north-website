@@ -1,0 +1,392 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { SITE, credentials, stories, faqs, quotes } from '../data/site';
+import headshot from '../assets/headshot.jpg';
+import mountain from '../assets/mountain.jpg';
+
+const fit = [
+  "You want clients who don't just stay, they bring their friends.",
+  'Your product is great, but the experience around it still feels like paperwork.',
+  "You've grown faster than your processes, and your clients are starting to feel the seams.",
+  "You're launching something big and need someone to own it from kickoff to landing.",
+  "You're changing how work gets done in a regulated business, and every change needs a clear trail.",
+];
+
+const icons = {
+  program: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  process: '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8.2l4.2 7.5M17.5 8.2l-4.2 7.5"/>',
+  client: '<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+};
+
+const services = [
+  {
+    icon: icons.program,
+    title: 'Program and project leadership',
+    body: 'You have an initiative that matters and no one with the bandwidth to own it. I take it from idea to launch: scope, owners, timeline, the weekly rhythm, and the honest status updates leadership actually wants. Then I stay through the refresh so it lands. That includes AI initiatives, where a clear owner and rollout plan matter most.',
+    story: stories[2],
+  },
+  {
+    icon: icons.process,
+    title: 'Operations and process design',
+    body: 'The work still gets done, but it takes too many steps, too many handoffs, and too many "only one person knows how" moments. I talk to the people doing the work, map how it really runs, and rebuild it so each step has an owner, a system and a clear way to get help. Where AI can take steps out of the work, I build it in with clear owners and guardrails.',
+    story: stories[1],
+  },
+  {
+    icon: icons.client,
+    title: 'Client experience',
+    body: 'Your product promises simple. Then your client gets a form, a wait and a follow-up email. I find every spot where the experience goes flat and rebuild it, so every client feels like your only client and knows they made the right call on day one. AI can make that feel personal at scale, and I help you use it in ways that build trust.',
+    story: stories[0],
+  },
+];
+
+const situations = [
+  ["You're launching something new", "A product, a market or a partnership. I'd map who owns what, set the launch rhythm, and plan how you'll listen and adjust once it's live."],
+  ['Onboarding is losing customers', "I'd walk the experience the way your clients do, find where people stall or drop off, and rebuild the steps behind it."],
+  ['Your team has outgrown its processes', "I'd sit with the people doing the work, map how it really runs, and cut the handoffs and workarounds slowing everyone down."],
+  ['You want AI in your operations, safely', "I'd find two or three high-value starting points, set up the guardrails, and get a pilot live with your team.", true],
+  ['A big initiative has stalled', "I'd run a working session with your leaders to agree on what matters most, then own the plan that gets it moving again."],
+] as const;
+
+const steps = [
+  ["Understand what's really happening", 'I start with your strategy and vision, then talk with the people doing the work and dig into the data to see how things really run today.'],
+  ['Choose the focus that matters most', 'We agree on the one or two things that will move the needle, and what success looks like.'],
+  ['Build it with your team', "I work alongside your people, so what we build fits how they work and keeps running after I'm gone."],
+  ['Review the results and adjust', "We look at what's working, listen to feedback, and refine."],
+  ['Repeat', 'Then we pick the next thing.'],
+];
+
+const ai = [
+  ['Start where it counts', 'We map where work actually gets stuck and pick the places AI will make a real difference, starting small enough to prove it.'],
+  ['Build it into the workflow', 'Every AI tool gets an owner, a clear process and a way for people to get help, the same way I build every other workflow.'],
+  ['Put guardrails around it', "In a regulated business, you need to know what changed, who approved it and why. I've built those systems inside a bank, and they apply to AI just as much."],
+  ['Bring your people with you', "Adoption is a people project. I've led change for a role 10,000 associates work in, and the same principles hold."],
+];
+
+const why = [
+  ["I've sat in every seat", 'I started as a financial advisor at Edward Jones. Then I ran operations for a $6 billion wealth management team at Merrill Lynch. Then, as a Senior Vice President at Bank of America, I designed the programs that thousands of those associates relied on. I know how your clients, your front line and your leadership each see the same problem.'],
+  ['I know startup speed and big-bank rigor', 'I was a founding member of a brand-new team inside Bank of America, building systems, governance and processes from scratch while the work was already underway. Fintechs live in that tension every day.'],
+  ["I've built inside a regulated business", "Every change I've made was tracked, approved and defensible. I know how to move fast without leaving a mess for compliance to clean up."],
+  ["I don't hand you a deck and disappear", 'I build it with your team, launch it, listen, and adjust. That last part is where most of the value lives.'],
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base
+  title="Sonder North Co. | Program & Operations Partner for Fintech Teams"
+  description={SITE.description}
+  path="/"
+  schema={[faqSchema]}
+>
+  <section class="hero bg-azure" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Program &amp; operations partner · Fintech &amp; financial services</p>
+        <h1>Everyone's optimizing for speed. <span class="accent">Start with <span class="nw">what's slowing you down.</span></span></h1>
+        <p class="hero-sub">Sonder North Co. is a program and operations partner for fintech and financial services teams. I'm Amanda St. Laurent, and I help you launch the big initiatives, untangle the processes that have grown messy, and close the gap between what your product promises and what your clients actually feel.</p>
+        <div class="hero-ctas">
+          <a class="btn" href={SITE.booking} data-book>Book a call</a>
+          <a class="btn btn-ghost" href="#work">See the work</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <Image src={headshot} alt="Amanda St. Laurent, founder of Sonder North Co." widths={[380, 760]} sizes="(max-width: 820px) 90vw, 380px" loading="eager" fetchpriority="high" class="headshot" />
+        <div class="name-card">
+          <img src="/mark-gold.svg" alt="" width="32" height="32" style="width:32px;height:32px;flex:none" />
+          <div><strong>Amanda St. Laurent</strong><span>Founder · Former SVP, Bank of America</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="marquee bg-cyan" aria-label="Credentials">
+    <ul class="sr-list">{credentials.map((c) => <li>{c}</li>)}</ul>
+    <div class="track" aria-hidden="true">
+      {[...credentials, ...credentials].map((c) => <span>{c}<i>✦</i></span>)}
+    </div>
+  </section>
+
+  <section class="wrap split reveal">
+    <div style="flex: 1 1 340px">
+      <h2 class="h2">You might be a good fit if...</h2>
+      <p class="lede muted rv" style="margin-top:18px">You're building in fintech or financial services, and at least one of these is true:</p>
+    </div>
+    <div style="flex: 1.4 1 460px">
+      <ol class="fit-list">
+        {fit.map((f, i) => <li class="rv"><span>{String(i + 1).padStart(2, '0')}</span><p>{f}</p></li>)}
+      </ol>
+      <p class="fit-close rv">Your product is brilliant. Your clients should feel that in every email, form and phone call. <span>That's where I come in.</span></p>
+    </div>
+  </section>
+
+  <section class="bg-azure reveal" id="services">
+    <div class="wrap">
+      <p class="eyebrow">What I do</p>
+      <h2 class="h2" style="margin-bottom:44px">Three ways I help fintech teams move faster, with less friction.</h2>
+      <div class="services">
+        {services.map((s) => (
+          <article class="service rv">
+            <span class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" set:html={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            <a href={`/work/${s.story.slug}`}>Read: {s.story.title} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <p class="eyebrow">Where I'd start with your team</p>
+    <h2 class="h2" style="margin-bottom:40px">A few situations where I'm often most useful, and what the first few weeks look like.</h2>
+    <div class="situations">
+      {situations.map(([t, b, accent]) => (
+        <div class:list={['situation', 'rv', { accent }]}><h3>{t}</h3><p>{b}</p></div>
+      ))}
+    </div>
+    <p class="lede" style="margin-top:32px">Don't see your situation? <a href={SITE.booking} data-book style="font-weight:600">Book a call and tell me about it.</a></p>
+  </section>
+
+  <section class="bg-sand reveal" id="work">
+    <div class="wrap">
+      <p class="eyebrow">The work</p>
+      <h2 class="h2" style="margin-bottom:28px">Three stories from 12 years at Bank of America and Merrill Lynch.</h2>
+      <div class="tabs rv" role="tablist" aria-label="Stories" hidden>
+        {stories.map((s, i) => (
+          <button type="button" role="tab" id={`tab-${i}`} aria-controls={`story-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.title}</button>
+        ))}
+      </div>
+      <div class="stories">
+        {stories.map((s, i) => (
+          <article class="story" id={`story-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`}>
+            <div class="story-main">
+              <p class="story-meta">{s.meta}</p>
+              <h3>{s.title}</h3>
+              <p>{s.blurb}</p>
+              <a class="btn btn-dark btn-sm" href={`/work/${s.slug}`}>Read the full story →</a>
+            </div>
+            <dl class="story-stats">
+              {s.stats.map((st) => <div><dt>{st.big}</dt><dd>{st.small}</dd></div>)}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="approach">
+    <div class="approach-head">
+      <div style="flex: 1 1 380px; min-width: 0">
+        <p class="eyebrow">How engagements work</p>
+        <h2 class="h2">Shaped around what you need. The rhythm stays the same.</h2>
+      </div>
+      <p class="lede rv" style="flex: 1 1 380px; min-width: 0">A fractional role, a defined project, or a few months of hands-on help. Most engagements run 10 to 20 hours a week, remote-first, with time on-site when it counts. I plug into how your team already works, whether that's two-week sprints, a Jira backlog or quarterly planning.</p>
+    </div>
+    <ol class="steps">
+      {steps.map(([t, b], i) => (
+        <li class="rv">
+          <div class="step-top">
+            {i < steps.length - 1
+              ? <span class="dot">{i + 1}</span>
+              : <span class="dot last"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v5h-5"/></svg></span>}
+            {i < steps.length - 1 && <span class="line" aria-hidden="true"></span>}
+          </div>
+          <h3>{t}</h3>
+          <p>{b}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bg-cyan reveal" id="ai">
+    <div class="wrap split">
+      <div style="flex: 1 1 340px; display:flex; flex-direction:column; gap:18px">
+        <p class="eyebrow" style="margin:0">How I use AI</p>
+        <h2 class="h2">AI adoption, with the guardrails built in.</h2>
+        <p class="lede rv" style="color:var(--mist)">AI can take hours out of your operations. Rolled out without a plan, it can also create a compliance headache and a client-trust problem. I help fintech teams get the first without the second.</p>
+        <p class="rv" style="font-size:15px;line-height:1.65;color:var(--mist-2)">I practice what I preach. At Bank of America, I brought AI role-play tools to associates so they could practice real client conversations. Today I run Sonder North Co. on AI agents I built myself, from my daily planning to my marketing.</p>
+        <p class="ai-line rv">Clarity first, then AI, then speed.</p>
+      </div>
+      <div class="ai-grid" style="flex: 1.2 1 420px">
+        {ai.map(([t, b]) => <div class="rv"><h3>{t}</h3><p>{b}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="why">
+    <p class="eyebrow">Why Sonder North Co.</p>
+    <h2 class="h2" style="margin-bottom:40px">Built from every seat your clients depend on.</h2>
+    <div class="why-grid">
+      {why.map(([t, b]) => <div class="rv"><h3>{t}</h3><p>{b}</p></div>)}
+    </div>
+    {quotes.length > 0 && (
+      <div class="quotes">
+        {quotes.map((q) => <figure class="rv"><blockquote>{q.text}</blockquote><figcaption>{q.name}</figcaption></figure>)}
+      </div>
+    )}
+  </section>
+
+  <section class="faq-wrap reveal" id="faq">
+    <div class="wrap split">
+      <h2 class="h2" style="flex: 1 1 280px; min-width: 0">Questions, answered</h2>
+      <div style="flex: 2 1 520px; min-width: 0">
+        {faqs.map(([q, a], i) => (
+          <details class="faq rv" open={i === 0}>
+            <summary><h3>{q}</h3><span aria-hidden="true"></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <Image src={mountain} alt="" widths={[800, 1600, 2000]} sizes="100vw" class="closing-bg" />
+    <div class="closing-overlay"></div>
+    <div class="wrap-narrow cta-band closing-inner">
+      <img src="/mark-gold.svg" alt="" width="48" height="48" />
+      <h2>What's the problem your team keeps circling back to?</h2>
+      <p>Let's talk about it. Thirty minutes, no pitch deck.</p>
+      <a class="btn" href={SITE.booking} data-book>Book a call</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const root = document.getElementById('work');
+  if (root) {
+    const tablist = root.querySelector<HTMLElement>('[role=tablist]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+    const show = (n: number, focus = false) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', String(i === n));
+        t.tabIndex = i === n ? 0 : -1;
+      });
+      panels.forEach((p, i) => (p.hidden = i !== n));
+      if (focus) tabs[n].focus();
+    };
+    tablist.hidden = false;
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') show((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+    show(0);
+  }
+</script>
+
+<style>
+  .hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 5vw, 64px); padding-top: clamp(56px, 8vw, 104px); }
+  .hero-copy { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .hero-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-weight: 800; font-size: clamp(32px, 3.2vw, 47px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+  h1 .accent { color: var(--gold-light); }
+  .hero-sub { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.65; color: var(--mist); max-width: 600px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-photo { flex: 1 1 320px; max-width: 380px; min-width: 0; position: relative; }
+  .hero-photo :global(.headshot) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 4px 140px 4px 4px; height: auto; }
+  .name-card { position: absolute; left: -18px; bottom: 28px; background: var(--white); color: var(--charcoal); padding: 14px 18px; border-radius: 4px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .name-card div { display: flex; flex-direction: column; gap: 2px; }
+  .name-card strong { font-size: 14px; }
+  .name-card span { font-size: 12px; color: var(--stone); }
+  @media (max-width: 520px) { .name-card { left: 12px; right: 12px; bottom: 16px; } }
+
+  .marquee { overflow: hidden; border-top: 1px solid #2b5052; }
+  .sr-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; padding: 0; }
+  .track { display: flex; width: max-content; padding: 18px 0; animation: marquee 40s linear infinite; }
+  .track span { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 14px; font-weight: 500; white-space: nowrap; letter-spacing: .02em; }
+  .track i { color: var(--gold); font-style: normal; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; width: auto; padding: 18px var(--pad-x); } .track span:nth-child(n+9) { display: none; } }
+
+  .fit-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .fit-list li { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .fit-list span { color: var(--terra); font-weight: 700; font-size: 14px; padding-top: 3px; }
+  .fit-list p { font-size: 18px; line-height: 1.55; }
+  .fit-close { margin-top: 28px; font-size: 20px; font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; }
+  .fit-close span { color: var(--terra); font-weight: 800; }
+
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .service { background: var(--cyan); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 16px; }
+  .service-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--gold); color: var(--azure); display: flex; align-items: center; justify-content: center; }
+  .service h3 { font-size: 21px; font-weight: 800; }
+  .service p { font-size: 15px; line-height: 1.65; color: var(--mist-2); }
+  .service a { margin-top: auto; color: var(--gold-light); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .service a:hover { text-decoration: underline; color: var(--gold-light); }
+
+  .situations { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px 20px; }
+  .situation { border-top: 3px solid var(--cyan); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .situation.accent { border-color: var(--terra); }
+  .situation h3 { font-size: 17px; font-weight: 700; }
+  .situation p { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tabs[hidden] { display: none; }
+  .tabs button { border: 1.5px solid #d9cfc1; background: var(--white); color: var(--charcoal); border-radius: 999px; padding: 11px 18px; font: 700 14px var(--sans); cursor: pointer; min-height: 44px; }
+  .tabs button[aria-selected='true'] { background: var(--azure); border-color: var(--azure); color: var(--white); }
+  .stories { display: flex; flex-direction: column; gap: 20px; }
+  .story { background: var(--white); border: 1.5px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-wrap: wrap; }
+  .story[hidden] { display: none; }
+  .story-main { flex: 1.4 1 440px; min-width: 0; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; gap: 18px; }
+  .story-meta { font-size: 13px; font-weight: 700; color: var(--stone); }
+  .story h3 { font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
+  .story-main p:not(.story-meta) { font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+  .story-main .btn { align-self: flex-start; }
+  .btn-dark { background: var(--azure); }
+  .btn-dark:hover { background: var(--cyan); }
+  .story-stats { flex: 1 1 280px; min-width: 0; margin: 0; background: var(--azure); color: var(--white); padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; justify-content: center; }
+  .story-stats div { padding: 16px 0; border-bottom: 1px solid #2e5456; }
+  .story-stats dt { font-weight: 800; letter-spacing: -0.02em; font-size: 32px; color: var(--gold-light); }
+  .story-stats dd { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--mist-2); }
+
+  .approach-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px; margin-bottom: 48px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px 16px; }
+  .steps li { display: flex; flex-direction: column; gap: 10px; }
+  .step-top { display: flex; align-items: center; gap: 10px; }
+  .dot { flex: none; width: 40px; height: 40px; border-radius: 999px; background: var(--azure); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .dot.last { background: var(--terra); }
+  .line { flex: 1; height: 2px; background: #d9cfc1; }
+  .steps h3 { margin-top: 6px; font-size: 16px; font-weight: 800; }
+  .steps p { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+
+  .ai-line { margin-top: 6px; font-weight: 700; font-size: 19px; color: var(--gold-light); }
+  .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; min-width: 0; align-content: start; }
+  .ai-grid div { background: var(--azure); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .ai-grid h3 { font-size: 17px; font-weight: 700; color: var(--gold-light); }
+  .ai-grid p { font-size: 15px; line-height: 1.6; color: var(--mist); }
+
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+  .why-grid div { display: flex; flex-direction: column; gap: 10px; }
+  .why-grid h3 { font-size: 18px; font-weight: 700; }
+  .why-grid p { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+  .quotes { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 56px; }
+  .quotes figure { flex: 1 1 320px; margin: 0; background: var(--sand); border-radius: 6px; padding: 28px; }
+  .quotes blockquote { margin: 0 0 12px; font-style: italic; font-size: 18px; line-height: 1.6; }
+  .quotes figcaption { font-size: 13px; font-weight: 600; color: var(--stone); }
+
+  .faq-wrap { border-top: 1px solid var(--line); }
+  .faq { border-top: 1px solid var(--line); }
+  .faq:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq h3 { font-size: 17px; font-weight: 600; }
+  .faq summary span { flex: none; color: var(--terra); font-size: 22px; font-weight: 300; }
+  .faq summary span::before { content: '+'; }
+  .faq[open] summary span::before { content: '−'; }
+  .faq p { padding: 0 48px 26px 0; font-size: 16px; line-height: 1.75; color: var(--ink-2); }
+
+  .closing { position: relative; overflow: hidden; color: var(--white); }
+  .closing :global(.closing-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .closing-overlay { position: absolute; inset: 0; background: rgba(14, 46, 50, .72); }
+  .closing-inner { position: relative; padding-top: clamp(88px, 12vw, 160px); padding-bottom: clamp(88px, 12vw, 160px); }
+  .closing-inner h2 { font-size: clamp(32px, 3.6vw, 50px); }
+  .closing-inner p { font-size: 18px; line-height: 1.6; color: #e4eae9; }
+</style>
