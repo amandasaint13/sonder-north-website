@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={`${frontmatter.title} | Sonder North Co.`} description={frontmatter.description} path={frontmatter.path}>
+  <article class="wrap-narrow legal">
+    <p class="eyebrow">Sonder North Co LLC</p>
+    <h1>{frontmatter.title}</h1>
+    <p class="legal-date">{frontmatter.dateLabel}: {frontmatter.date}</p>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .legal { padding-top: clamp(48px, 7vw, 88px); }
+  .legal h1 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.12; }
+  .legal .eyebrow { color: var(--terra); margin-top: 0; font-size: 13px; }
+  .legal-date { margin-top: 12px; font-size: 14px; color: var(--stone); }
+  .legal :global(h2) { margin-top: 40px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .legal :global(p), .legal :global(li) { font-size: 16px; line-height: 1.75; color: var(--ink-2); }
+  .legal :global(p) { margin-top: 14px; }
+  .legal :global(ul) { margin: 14px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .legal :global(strong) { color: var(--charcoal); }
+  .legal :global(a) { color: var(--terra); }
+  .legal :global(address) { margin-top: 14px; font-style: normal; font-size: 16px; line-height: 1.75; color: var(--ink-2); }
+</style>

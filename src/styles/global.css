@@ -85,6 +85,7 @@ h1, h2, h3, p { margin: 0; }
 .site-footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
 .site-footer a { color: var(--white); }
 .site-footer .fine { width: 100%; font-size: 12px; color: #8fa3a1; margin: 0; max-width: none; }
+.site-footer .fine a { color: inherit; }
 
 /* Shared bits */
 .split { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); }
