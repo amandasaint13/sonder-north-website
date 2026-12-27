@@ -1,6 +1,6 @@
 # Sonder North Co. website
 
-Astro site deployed on Cloudflare Pages. Build: `npm run build`, output `dist`.
+Astro site deployed on Cloudflare Workers (static assets, config in wrangler.jsonc). Build: `npm run build`, deploy: `npx wrangler deploy`, output `dist`.
 
 ## Privacy Policy rule
 
